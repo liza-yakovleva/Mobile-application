@@ -12,11 +12,11 @@ env/
 .kivy/
 *.log
 
-# Project outputs (результати не мають бути в коді)
+# Project outputs 
 mobile_results.txt
 mobile_survey_premium.txt
 
-# Mobile build files (якщо будеш збирати APK)
+# Mobile build files 
 .buildozer/
 bin/
 
