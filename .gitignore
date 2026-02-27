@@ -1,0 +1,25 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Kivy logs and temporary files
+.kivy/
+*.log
+
+# Project outputs (результати не мають бути в коді)
+mobile_results.txt
+mobile_survey_premium.txt
+
+# Mobile build files (якщо будеш збирати APK)
+.buildozer/
+bin/
+
+# IDE settings
+.vscode/
+.idea/
