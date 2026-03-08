@@ -1,0 +1,43 @@
+# Survey Mobile Pro - APK Builder
+# Dockerfile for building Android APK in isolated environment
+# Usage: docker build -f Dockerfile.apk -t survey-mobile-builder .
+#        docker run -v $(pwd):/app survey-mobile-builder
+
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64 \
+    PATH=$JAVA_HOME/bin:$PATH
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    python3 python3-pip \
+    openjdk-17-jdk \
+    git curl wget unzip \
+    build-essential libssl-dev libffi-dev \
+    libatlas-base-dev libjasper-dev libtiff5-dev \
+    libharfbuzz0b libwebp6 libjasper1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Python packages
+RUN pip3 install --upgrade pip && \
+    pip3 install buildozer cython==0.29.36
+
+WORKDIR /app
+
+# Copy project files  
+COPY . .
+
+# Set executable permissions
+RUN chmod +x build_apk.sh 2>/dev/null || true
+
+# Build APK
+RUN echo "Building APK..." && \
+    buildozer android debug || \
+    (echo "Build log:" && cat ~/.buildozer/android/platform/build-*/build.log || true)
+
+# Verify APK was created
+RUN ls -lh bin/*.apk && echo "✅ APK build completed successfully!"
+
+# Default command
+CMD ["/bin/bash"]

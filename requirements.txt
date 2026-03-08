@@ -1,0 +1,18 @@
+# Залежності для Survey Mobile Pro | KivyMD Application
+
+# Основний фреймворк для мобільного UI
+kivy==2.3.0
+kivymd==1.1.1
+
+# Залежності для мобільного розгортання
+buildozer==1.5.0
+cython==0.29.36
+
+# Стандартні утиліти
+python-dateutil==2.8.2
+
+# Розробка та тестування
+pytest==7.4.0
+pytest-cov==4.1.0
+black==23.7.0
+flake8==6.0.0
